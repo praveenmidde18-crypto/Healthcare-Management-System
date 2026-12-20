@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Healthcare Appointment System</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Healthcare Appointment System</h1><p>Manage patients, doctors and appointments</p></header>
+<main>
+  <section class="card">
+    <h2>Register Patient</h2>
+    <form id="patientForm">
+      <input id="patientName" placeholder="Full name" required>
+      <input id="patientEmail" type="email" placeholder="Email" required>
+      <input id="patientPhone" placeholder="Phone number" required>
+      <input id="patientAge" type="number" min="0" placeholder="Age">
+      <button>Save Patient</button>
+    </form>
+  </section>
+  <section class="card">
+    <h2>Add Doctor</h2>
+    <form id="doctorForm">
+      <input id="doctorName" placeholder="Doctor full name" required>
+      <input id="doctorSpecialization" placeholder="Specialization" required>
+      <input id="doctorEmail" type="email" placeholder="Email" required>
+      <button>Save Doctor</button>
+    </form>
+  </section>
+  <section class="card">
+    <h2>Book Appointment</h2>
+    <form id="appointmentForm">
+      <input id="bookingPatientId" type="number" min="1" placeholder="Patient ID" required>
+      <input id="bookingDoctorId" type="number" min="1" placeholder="Doctor ID" required>
+      <label>Appointment date and time</label>
+      <input id="appointmentDate" type="datetime-local" required>
+      <input id="reason" placeholder="Reason for visit">
+      <button>Book Appointment</button>
+    </form>
+  </section>
+  <section class="card wide">
+    <div class="heading"><h2>Appointments</h2><button type="button" id="refresh">Refresh</button></div>
+    <p id="message" role="status"></p>
+    <div class="table-wrap"><table><thead><tr><th>ID</th><th>Patient</th><th>Doctor</th><th>Date & Time</th><th>Reason</th><th>Status</th></tr></thead><tbody id="appointmentRows"></tbody></table></div>
+  </section>
+</main>
+<script src="script.js"></script>
+</body></html>
